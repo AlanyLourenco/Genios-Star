@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Gênios Star
 
 SPA para gestão escolar com menu lateral, seções internas e armazenamento local no navegador.
@@ -21,3 +22,6 @@ Basta abrir o arquivo `index.html` no navegador.
 - Lista automática de alunos matriculados com link para perfil
 - Controle financeiro com status e nota fiscal
 - Persistência local no navegador
+=======
+# Genios-Star
+>>>>>>> 3f4200dd8550fe35e0748b31ab732901b27c0576
