@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gênios Star | Gestão Escolar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="background-shape background-shape--one"></div>
+    <div class="background-shape background-shape--two"></div>
+
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand__mark">GS</div>
+          <div>
+            <h1>Gênios Star</h1>
+            <p>Gestão escolar inteligente</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Menu principal">
+          <button class="sidebar-nav__item active" type="button" data-view="dashboard">Dashboard</button>
+          <button class="sidebar-nav__item" type="button" data-view="alunos">Alunos</button>
+          <button class="sidebar-nav__item" type="button" data-view="financas">Finanças</button>
+        </nav>
+      </aside>
+
+      <section class="content">
+        <section class="view is-active" data-section="dashboard">
+          <header class="hero">
+            <div>
+              <span class="eyebrow">Painel administrativo</span>
+              <h2>Dashboard central do Gênios Star.</h2>
+              <p>Controle alunos, aniversários e finanças em uma única interface sem recarregar a página.</p>
+            </div>
+
+            <div class="hero-stats">
+              <article class="stat-card">
+                <span>Total de Alunos</span>
+                <strong id="totalStudents">0</strong>
+                <small>Cadastros salvos no navegador</small>
+              </article>
+              <article class="stat-card stat-card--accent">
+                <span>Aniversariantes do Mês</span>
+                <strong id="birthdayCount">0</strong>
+                <small>Lembrete automático por mês</small>
+              </article>
+              <article class="stat-card">
+                <span>Pendências Financeiras</span>
+                <strong id="overdueCount">0</strong>
+                <small>Mensalidades pendentes</small>
+              </article>
+            </div>
+          </header>
+
+          <section class="grid grid--two">
+            <article class="panel">
+              <div class="panel__header">
+                <div>
+                  <span class="panel__kicker">Resumo do mês</span>
+                  <h3>Indicadores rápidos</h3>
+                </div>
+              </div>
+
+              <div class="module-summary">
+                <div class="module-summary__item">
+                  <span id="sidebarBirthdays">0 aniversariantes no mês</span>
+                  <strong>Alerta ativo</strong>
+                </div>
+                <div class="module-summary__item">
+                  <span id="sidebarOverdue">0 pendências financeiras</span>
+                  <strong>Revisar cobranças</strong>
+                </div>
+                <div class="module-summary__item">
+                  <span>Fluxo organizado</span>
+                  <strong>Sem recarregar</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel__header">
+                <div>
+                  <span class="panel__kicker">Acesso rápido</span>
+                  <h3>Ir para as seções</h3>
+                </div>
+              </div>
+
+              <div class="shortcut-grid">
+                <button class="shortcut-card" type="button" data-view="alunos">
+                  <span>Alunos</span>
+                  <strong>Cadastro e lista</strong>
+                </button>
+                <button class="shortcut-card" type="button" data-view="financas">
+                  <span>Finanças</span>
+                  <strong>Controle mensal</strong>
+                </button>
+              </div>
+            </article>
+          </section>
+        </section>
+
+        <section class="view" data-section="alunos">
+          <article class="panel panel--full">
+            <div class="panel__header panel__header--stacked">
+              <div>
+                <span class="panel__kicker">Cadastro</span>
+                <h3>Alunos</h3>
+              </div>
+              <a class="cta-button" href="profile.html?new=1">+ Cadastrar Novo Aluno</a>
+            </div>
+
+            <div class="section-note">
+              Clique em um aluno para abrir o perfil, editar dados, registrar anotações e revisar os meses pagos.
+            </div>
+
+            <div class="student-toolbar">
+              <label class="search-field">
+                <span>Buscar aluno</span>
+                <input id="studentSearchInput" type="search" placeholder="Nome, escola, professora ou cidade" />
+              </label>
+              <label class="search-field">
+                <span>Filtrar contrato</span>
+                <select id="contractFilter">
+                  <option value="all">Todos</option>
+                  <option value="Mensal">Mensal</option>
+                  <option value="Trimestral">Trimestral</option>
+                  <option value="Semestral">Semestral</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="student-list-wrap">
+              <h4>Alunos Matriculados</h4>
+              <div id="studentList" class="student-list"></div>
+              <p id="emptyStudents" class="empty-state">Nenhum aluno cadastrado no momento</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" data-section="financas">
+          <article class="panel panel--full">
+            <div class="panel__header panel__header--stacked">
+              <div>
+                <span class="panel__kicker">Controle financeiro</span>
+                <h3>Finanças</h3>
+              </div>
+            </div>
+
+            <div class="section-note">
+              O status do mês atual e a nota fiscal podem ser ajustados diretamente na tabela.
+            </div>
+
+            <div class="finance-table finance-table--interactive">
+              <div class="finance-table__head">
+                <span>Aluno</span>
+                <span>Tipo de contrato</span>
+                <span>Status do mês atual</span>
+                <span>Nota Fiscal Emitida</span>
+              </div>
+              <div id="financeRows" class="finance-rows"></div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

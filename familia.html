@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gênios Star | Núcleo Familiar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="background-shape background-shape--one"></div>
+    <div class="background-shape background-shape--two"></div>
+
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand__mark">GS</div>
+          <div>
+            <h1>Gênios Star</h1>
+            <p>Gestão escolar inteligente</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="sidebar-nav__item" href="index.html">Dashboard</a>
+          <a class="sidebar-nav__item" href="aluno.html">Cadastro do aluno</a>
+          <a class="sidebar-nav__item active" href="familia.html">Núcleo familiar</a>
+          <a class="sidebar-nav__item" href="financeiro.html">Financeiro</a>
+          <a class="sidebar-nav__item" href="frequencia.html">Frequência</a>
+        </nav>
+      </aside>
+
+      <section class="content">
+        <header class="hero hero--compact">
+          <div>
+            <span class="eyebrow">Contato familiar</span>
+            <h2>Centralize responsáveis, endereço e canais de comunicação.</h2>
+            <p>
+              Use esta página para manter os contatos atualizados e acelerar a rotina de atendimento.
+            </p>
+          </div>
+          <div class="page-actions">
+            <a class="page-link page-link--secondary" href="index.html">Voltar ao dashboard</a>
+          </div>
+        </header>
+
+        <section class="grid grid--two">
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <span class="panel__kicker">Responsáveis</span>
+                <h3>Cadastro familiar</h3>
+              </div>
+            </div>
+
+            <div class="form-stack">
+              <label>
+                <span>Pai</span>
+                <input type="text" value="Carlos Souza" />
+              </label>
+              <label>
+                <span>Mãe</span>
+                <input type="text" value="Mariana Souza" />
+              </label>
+              <label>
+                <span>Celular / WhatsApp</span>
+                <input type="tel" value="(11) 99999-0000" />
+              </label>
+              <label>
+                <span>E-mail</span>
+                <input type="email" value="responsavel@email.com" />
+              </label>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <span class="panel__kicker">Endereço</span>
+                <h3>Informações residenciais</h3>
+              </div>
+            </div>
+
+            <label class="full-width">
+              <span>Endereço residencial</span>
+              <textarea rows="8">Rua das Flores, 123 - Centro, Nova Esperança</textarea>
+            </label>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gênios Star | Cadastro do Aluno</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="background-shape background-shape--one"></div>
+    <div class="background-shape background-shape--two"></div>
+
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand__mark">GS</div>
+          <div>
+            <h1>Gênios Star</h1>
+            <p>Gestão escolar inteligente</p>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a class="sidebar-nav__item" href="index.html">Dashboard</a>
+          <a class="sidebar-nav__item active" href="aluno.html">Cadastro do aluno</a>
+          <a class="sidebar-nav__item" href="familia.html">Núcleo familiar</a>
+          <a class="sidebar-nav__item" href="financeiro.html">Financeiro</a>
+          <a class="sidebar-nav__item" href="frequencia.html">Frequência</a>
+        </nav>
+      </aside>
+
+      <section class="content">
+        <header class="hero hero--compact">
+          <div>
+            <span class="eyebrow">Cadastro detalhado</span>
+            <h2>Organize os dados pessoais e escolares do aluno em um único lugar.</h2>
+            <p>
+              Esta página concentra foto, nascimento, série, escola regular e o nome da professora da turma.
+            </p>
+          </div>
+          <div class="page-actions">
+            <a class="page-link page-link--secondary" href="index.html">Voltar ao dashboard</a>
+          </div>
+        </header>
+
+        <section class="grid grid--two">
+          <article class="panel panel--wide">
+            <div class="panel__header">
+              <div>
+                <span class="panel__kicker">Dados pessoais</span>
+                <h3>Aluno</h3>
+              </div>
+              <span class="chip">Foto e nascimento</span>
+            </div>
+
+            <div class="student-card">
+              <label class="photo-box" for="photoUpload">
+                <span class="photo-box__icon">+</span>
+                <span>Adicionar foto do aluno</span>
+                <input id="photoUpload" type="file" accept="image/*" hidden />
+              </label>
+
+              <div class="form-grid">
+                <label>
+                  <span>Nome completo</span>
+                  <input type="text" value="Ana Clara Souza" />
+                </label>
+                <label>
+                  <span>Data de nascimento</span>
+                  <input id="birthDate" type="date" />
+                </label>
+                <label>
+                  <span>Série escolar</span>
+                  <input type="text" value="5º ano" />
+                </label>
+                <label>
+                  <span>Escola regular</span>
+                  <input type="text" value="Escola Municipal Jardim Azul" />
+                </label>
+                <label>
+                  <span>Município da escola</span>
+                  <input type="text" value="Nova Esperança" />
+                </label>
+                <label>
+                  <span>Professora da escola regular</span>
+                  <input type="text" value="Prof. Juliana Mendes" />
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel__header">
+              <div>
+                <span class="panel__kicker">Informações de apoio</span>
+                <h3>Resumo do cadastro</h3>
+              </div>
+            </div>
+
+            <div class="module-summary">
+              <div class="module-summary__item">
+                <span>Foto do aluno</span>
+                <strong>Upload disponível</strong>
+              </div>
+              <div class="module-summary__item">
+                <span>Lembrete de aniversário</span>
+                <strong>Automático</strong>
+              </div>
+              <div class="module-summary__item">
+                <span>Série e escola</span>
+                <strong>Registro escolar</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
