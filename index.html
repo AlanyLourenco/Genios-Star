@@ -1,175 +1,1604 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gênios Star | Gestão Escolar</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="app.css" />
-  </head>
-  <body>
-    <div class="background-shape background-shape--one"></div>
-    <div class="background-shape background-shape--two"></div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PostAI — Gerador de Posts para Instagram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0f;
+    --surface: #18181b;
+    --surface2: #222226;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0ede8;
+    --muted: #8a8880;
+    --accent: #e8b86d;
+    --accent2: #c97d4e;
+    --pink: #e87d9e;
+    --green: #6dcfa8;
+    --blue: #6da8e8;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
 
-    <main class="app-shell">
-      <aside class="sidebar">
-        <div class="brand">
-          <div class="brand__mark">GS</div>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(14,14,15,0.85);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--text); }
+
+  nav { display: flex; gap: 4px; }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { color: var(--text); background: var(--surface); }
+  .nav-btn.active { color: var(--accent); background: rgba(232,184,109,0.1); }
+
+  .header-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .user-info {
+    text-align: right;
+  }
+  .user-name { font-size: 13px; font-weight: 500; }
+  .user-contact { font-size: 11px; color: var(--muted); }
+
+  /* MAIN */
+  main {
+    flex: 1;
+    padding: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* PAGES */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* CONFIG PAGE */
+  .config-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--accent);
+  }
+
+  /* FORM */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .form-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .form-grid.full { grid-template-columns: 1fr; }
+
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 7px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 11px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  select option { background: var(--surface2); }
+  textarea { resize: vertical; min-height: 90px; }
+
+  /* FILE UPLOAD */
+  .upload-area {
+    border: 1.5px dashed var(--border2);
+    border-radius: var(--radius-sm);
+    padding: 28px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .upload-area:hover { border-color: var(--accent); background: rgba(232,184,109,0.04); }
+  .upload-area input[type=file] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .upload-icon { font-size: 28px; margin-bottom: 8px; }
+  .upload-text { font-size: 13px; color: var(--muted); }
+  .upload-preview {
+    width: 100%; max-height: 160px; object-fit: cover;
+    border-radius: var(--radius-sm); display: none;
+  }
+
+  /* MODE SELECTOR */
+  .mode-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .mode-card {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mode-card:hover { border-color: var(--border2); }
+  .mode-card.active { border-color: var(--accent); background: rgba(232,184,109,0.06); }
+  .mode-card .mode-icon { font-size: 24px; margin-bottom: 8px; }
+  .mode-card .mode-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .mode-card .mode-desc { font-size: 12px; color: var(--muted); }
+
+  /* BATCH LIST */
+  .batch-list {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+  .batch-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    animation: fadeIn 0.2s ease;
+  }
+  .batch-item:last-child { border-bottom: none; }
+  .batch-num {
+    width: 26px; height: 26px;
+    background: rgba(232,184,109,0.15);
+    color: var(--accent);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; flex-shrink: 0;
+  }
+  .batch-item input {
+    flex: 1; background: transparent; border: none; padding: 4px 0;
+    border-bottom: 1px solid var(--border); border-radius: 0;
+  }
+  .batch-item input:focus { border-bottom-color: var(--accent); }
+  .batch-remove {
+    background: none; border: none; color: var(--muted);
+    cursor: pointer; font-size: 16px; padding: 0 4px;
+    transition: color 0.2s;
+  }
+  .batch-remove:hover { color: #e87d7d; }
+  .add-batch-btn {
+    margin-top: 10px;
+    background: none;
+    border: 1px dashed var(--border2);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .add-batch-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* THEME CHIPS */
+  .theme-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .chip:hover { border-color: var(--border2); color: var(--text); }
+  .chip.active { border-color: var(--accent); background: rgba(232,184,109,0.1); color: var(--accent); }
+
+  /* BUTTONS */
+  .btn {
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 12px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #1a1200;
+  }
+  .btn-primary:hover { background: #f0c97a; transform: translateY(-1px); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--border2); }
+  .btn-danger {
+    background: rgba(232,125,125,0.15);
+    color: #e87d7d;
+    border: 1px solid rgba(232,125,125,0.3);
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 24px;
+  }
+
+  /* LOADING SPINNER */
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(26,18,0,0.3);
+    border-top-color: #1a1200;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  /* GENERATION PAGE */
+  .gen-preview-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .gen-preview-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+  }
+  .gen-preview-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+  }
+  .gen-preview-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+  }
+  .gen-preview-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .gen-preview-subtitle { font-size: 13px; color: rgba(255,255,255,0.75); }
+  .gen-preview-date {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--accent);
+  }
+  .gen-preview-status {
+    position: absolute;
+    top: 12px; left: 12px;
+  }
+  .status-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+  }
+  .status-badge {
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(8px);
+    border-radius: 100px;
+    padding: 4px 10px;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* SKELETON LOADING */
+  .skeleton {
+    background: linear-gradient(90deg, var(--surface) 25%, var(--surface2) 50%, var(--surface) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--radius-sm);
+  }
+
+  /* POSTS GRID */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .post-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.2s;
+    cursor: pointer;
+    animation: fadeIn 0.3s ease;
+  }
+  .post-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-2px);
+  }
+  .post-card-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+    background: var(--surface2);
+  }
+  .post-card-body { padding: 14px; }
+  .post-card-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .post-card-date { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .post-card-footer { display: flex; align-items: center; justify-content: space-between; }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .badge-pending { background: rgba(232,184,109,0.15); color: var(--accent); }
+  .badge-sent { background: rgba(109,207,168,0.15); color: var(--green); }
+  .badge-scheduled { background: rgba(109,168,232,0.15); color: var(--blue); }
+  .badge-batch { background: rgba(232,125,158,0.15); color: var(--pink); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 560px;
+    width: 90%;
+    transform: translateY(16px) scale(0.97);
+    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-height: 85vh;
+    overflow-y: auto;
+  }
+  .modal-overlay.open .modal { transform: none; }
+  .modal-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 22px; }
+  .modal-close { background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; padding: 0 4px; line-height: 1; }
+
+  /* SETTINGS */
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .settings-row:last-child { border-bottom: none; }
+  .settings-label { font-size: 14px; font-weight: 500; }
+  .settings-hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .toggle {
+    width: 40px; height: 22px;
+    background: var(--surface2);
+    border-radius: 100px;
+    position: relative;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    transition: background 0.2s;
+  }
+  .toggle.on { background: var(--accent); border-color: var(--accent); }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    width: 16px; height: 16px;
+    background: white;
+    border-radius: 50%;
+    top: 2px; left: 2px;
+    transition: left 0.2s;
+  }
+  .toggle.on::after { left: 20px; }
+
+  /* NOTIFICATIONS */
+  .toast {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    font-size: 14px;
+    z-index: 999;
+    max-width: 320px;
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .toast.show { transform: none; opacity: 1; }
+  .toast-icon { font-size: 18px; }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); }
+
+  /* GEMINI KEY INPUT */
+  .api-key-section {
+    background: rgba(232,184,109,0.06);
+    border: 1px solid rgba(232,184,109,0.2);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .api-key-section .key-icon { font-size: 24px; flex-shrink: 0; }
+  .api-key-section .key-text { flex: 1; font-size: 13px; color: var(--muted); }
+  .api-key-section .key-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
+  .empty-title { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
+  .empty-desc { font-size: 14px; }
+
+  /* PAGE HEADER */
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .page-subtitle { font-size: 14px; color: var(--muted); }
+
+  /* ANIMATIONS */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* GEMINI CANVAS */
+  #gemini-canvas {
+    display: none;
+    position: absolute;
+    left: -9999px;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--muted);
+    padding: 6px 16px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover { color: var(--text); }
+  .filter-btn.active { background: rgba(232,184,109,0.1); border-color: var(--accent); color: var(--accent); }
+
+  .gemini-generating {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .gemini-spinner {
+    width: 36px; height: 36px;
+    border: 2.5px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .form-col { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  @media (max-width: 720px) {
+    .form-grid, .form-row { grid-template-columns: 1fr; }
+    .gen-preview-area { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+    .mode-selector { grid-template-columns: 1fr; }
+    header { padding: 14px 16px; }
+    main { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Post<span>AI</span></div>
+  <nav>
+    <button class="nav-btn active" onclick="showPage('criar')">✦ Criar</button>
+    <button class="nav-btn" onclick="showPage('posts')">Meus Posts</button>
+    <button class="nav-btn" onclick="showPage('config')">Configurações</button>
+  </nav>
+  <div class="header-user">
+    <div class="user-info">
+      <div class="user-name" id="header-name">Meu Nome</div>
+      <div class="user-contact" id="header-contact">email@exemplo.com</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ====== PÁGINA CRIAR ====== -->
+  <div class="page active" id="page-criar">
+
+    <!-- API KEY BANNER -->
+    <div class="api-key-section" id="api-key-banner">
+      <div class="key-icon">🔑</div>
+      <div class="key-text">
+        <strong>Configure sua Gemini API Key</strong>
+        Necessário para gerar imagens com IA. Gratuito no Google AI Studio.
+      </div>
+      <button class="btn btn-primary" onclick="showPage('config')">Configurar →</button>
+    </div>
+
+    <div class="page-header">
+      <div>
+        <div class="page-title">Criar Post</div>
+        <div class="page-subtitle">Gere imagens com IA e agende para o Instagram</div>
+      </div>
+    </div>
+
+    <!-- MODO -->
+    <div class="mode-selector">
+      <div class="mode-card active" id="mode-single" onclick="setMode('single')">
+        <div class="mode-icon">✦</div>
+        <div class="mode-name">Post único</div>
+        <div class="mode-desc">Crie um post personalizado com tema, foto e data</div>
+      </div>
+      <div class="mode-card" id="mode-batch" onclick="setMode('batch')">
+        <div class="mode-icon">◈</div>
+        <div class="mode-name">Lote de posts</div>
+        <div class="mode-desc">Um modelo para vários, ex: lista de aniversariantes</div>
+      </div>
+    </div>
+
+    <!-- FORMULÁRIO ÚNICO -->
+    <div id="form-single">
+      <div class="config-section">
+        <div class="section-title">Conteúdo do Post</div>
+        <div class="form-col">
+          <div class="form-row">
+            <div>
+              <label>Título do post</label>
+              <input type="text" id="single-title" placeholder="Ex: Feliz Páscoa!" />
+            </div>
+            <div>
+              <label>Tema / Ocasião</label>
+              <input type="text" id="single-theme" placeholder="Ex: Páscoa, Natal, Aniversário…" />
+            </div>
+          </div>
+
           <div>
-            <h1>Gênios Star</h1>
-            <p>Gestão escolar inteligente</p>
+            <label>Texto / Legenda</label>
+            <textarea id="single-text" placeholder="Texto que aparecerá na imagem ou na legenda…"></textarea>
+          </div>
+
+          <div>
+            <label>Temas rápidos</label>
+            <div class="theme-chips" id="theme-chips">
+              <button class="chip" onclick="setThemeChip(this,'Páscoa')">🐣 Páscoa</button>
+              <button class="chip" onclick="setThemeChip(this,'Natal')">🎄 Natal</button>
+              <button class="chip" onclick="setThemeChip(this,'Aniversário')">🎂 Aniversário</button>
+              <button class="chip" onclick="setThemeChip(this,'Dia das Mães')">💐 Dia das Mães</button>
+              <button class="chip" onclick="setThemeChip(this,'Formatura')">🎓 Formatura</button>
+              <button class="chip" onclick="setThemeChip(this,'Promoção')">🏷️ Promoção</button>
+              <button class="chip" onclick="setThemeChip(this,'Motivacional')">⚡ Motivacional</button>
+            </div>
           </div>
         </div>
+      </div>
 
-        <nav class="sidebar-nav" aria-label="Menu principal">
-          <button class="sidebar-nav__item active" type="button" data-view="dashboard">Dashboard</button>
-          <button class="sidebar-nav__item" type="button" data-view="alunos">Alunos</button>
-          <button class="sidebar-nav__item" type="button" data-view="financas">Finanças</button>
-        </nav>
-      </aside>
-
-      <section class="content">
-        <section class="view is-active" data-section="dashboard">
-          <header class="hero">
+      <div class="config-section">
+        <div class="section-title">Foto & Agendamento</div>
+        <div class="form-row">
+          <div>
+            <label>Foto (opcional)</label>
+            <div class="upload-area" id="upload-area-single">
+              <input type="file" accept="image/*" id="photo-input-single" onchange="previewPhoto(this,'preview-single','upload-area-single')"/>
+              <img class="upload-preview" id="preview-single" />
+              <div id="upload-placeholder-single">
+                <div class="upload-icon">📷</div>
+                <div class="upload-text">Arraste ou clique para enviar</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-col">
             <div>
-              <span class="eyebrow">Painel administrativo</span>
-              <h2>Dashboard central do Gênios Star.</h2>
-              <p>Controle alunos, aniversários e finanças em uma única interface sem recarregar a página.</p>
+              <label>Data de publicação</label>
+              <input type="date" id="single-date" />
             </div>
-
-            <div class="hero-stats">
-              <article class="stat-card">
-                <span>Total de Alunos</span>
-                <strong id="totalStudents">0</strong>
-                <small>Cadastros salvos no navegador</small>
-              </article>
-              <article class="stat-card stat-card--accent">
-                <span>Aniversariantes do Mês</span>
-                <strong id="birthdayCount">0</strong>
-                <small>Lembrete automático por mês</small>
-              </article>
-              <article class="stat-card">
-                <span>Pendências Financeiras</span>
-                <strong id="overdueCount">0</strong>
-                <small>Mensalidades pendentes</small>
-              </article>
+            <div>
+              <label>Horário</label>
+              <input type="time" id="single-time" value="09:00"/>
             </div>
-          </header>
+            <div>
+              <label>Estilo visual</label>
+              <select id="single-style">
+                <option value="vibrant">Vibrante e colorido</option>
+                <option value="minimal">Minimalista e clean</option>
+                <option value="elegant">Elegante e sofisticado</option>
+                <option value="fun">Divertido e jovem</option>
+                <option value="natural">Natural e orgânico</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-          <section class="grid grid--two">
-            <article class="panel">
-              <div class="panel__header">
-                <div>
-                  <span class="panel__kicker">Resumo do mês</span>
-                  <h3>Indicadores rápidos</h3>
+    <!-- FORMULÁRIO LOTE -->
+    <div id="form-batch" style="display:none">
+      <div class="config-section">
+        <div class="section-title">Modelo do Lote</div>
+        <div class="form-col">
+          <div class="form-row">
+            <div>
+              <label>Tema do lote</label>
+              <input type="text" id="batch-theme" placeholder="Ex: Aniversários de Janeiro" />
+            </div>
+            <div>
+              <label>Texto base</label>
+              <input type="text" id="batch-text" placeholder="Ex: Feliz Aniversário, {nome}! 🎂" />
+            </div>
+          </div>
+          <div>
+            <label>Dica: use {nome} no texto para substituir automaticamente</label>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Foto de fundo (opcional)</label>
+              <div class="upload-area" id="upload-area-batch">
+                <input type="file" accept="image/*" id="photo-input-batch" onchange="previewPhoto(this,'preview-batch','upload-area-batch')"/>
+                <img class="upload-preview" id="preview-batch" />
+                <div id="upload-placeholder-batch">
+                  <div class="upload-icon">📷</div>
+                  <div class="upload-text">Foto padrão do lote</div>
                 </div>
               </div>
-
-              <div class="module-summary">
-                <div class="module-summary__item">
-                  <span id="sidebarBirthdays">0 aniversariantes no mês</span>
-                  <strong>Alerta ativo</strong>
-                </div>
-                <div class="module-summary__item">
-                  <span id="sidebarOverdue">0 pendências financeiras</span>
-                  <strong>Revisar cobranças</strong>
-                </div>
-                <div class="module-summary__item">
-                  <span>Fluxo organizado</span>
-                  <strong>Sem recarregar</strong>
-                </div>
-              </div>
-            </article>
-
-            <article class="panel">
-              <div class="panel__header">
-                <div>
-                  <span class="panel__kicker">Acesso rápido</span>
-                  <h3>Ir para as seções</h3>
-                </div>
-              </div>
-
-              <div class="shortcut-grid">
-                <button class="shortcut-card" type="button" data-view="alunos">
-                  <span>Alunos</span>
-                  <strong>Cadastro e lista</strong>
-                </button>
-                <button class="shortcut-card" type="button" data-view="financas">
-                  <span>Finanças</span>
-                  <strong>Controle mensal</strong>
-                </button>
-              </div>
-            </article>
-          </section>
-        </section>
-
-        <section class="view" data-section="alunos">
-          <article class="panel panel--full">
-            <div class="panel__header panel__header--stacked">
-              <div>
-                <span class="panel__kicker">Cadastro</span>
-                <h3>Alunos</h3>
-              </div>
-              <a class="cta-button" href="profile.html?new=1">+ Cadastrar Novo Aluno</a>
             </div>
-
-            <div class="section-note">
-              Clique em um aluno para abrir o perfil, editar dados, registrar anotações e revisar os meses pagos.
+            <div>
+              <label>Estilo visual</label>
+              <select id="batch-style">
+                <option value="vibrant">Vibrante e colorido</option>
+                <option value="minimal">Minimalista e clean</option>
+                <option value="elegant">Elegante e sofisticado</option>
+                <option value="fun">Divertido e jovem</option>
+              </select>
             </div>
+          </div>
+        </div>
+      </div>
 
-            <div class="student-toolbar">
-              <label class="search-field">
-                <span>Buscar aluno</span>
-                <input id="studentSearchInput" type="search" placeholder="Nome, escola, professora ou cidade" />
-              </label>
-              <label class="search-field">
-                <span>Filtrar contrato</span>
-                <select id="contractFilter">
-                  <option value="all">Todos</option>
-                  <option value="Mensal">Mensal</option>
-                  <option value="Trimestral">Trimestral</option>
-                  <option value="Semestral">Semestral</option>
-                </select>
-              </label>
-            </div>
+      <div class="config-section">
+        <div class="section-title">Lista de Destinatários</div>
+        <div class="batch-list" id="batch-list">
+          <div class="batch-item">
+            <div class="batch-num">1</div>
+            <input type="text" placeholder="Nome" style="flex:1.5" />
+            <input type="date" style="flex:1" />
+            <input type="text" placeholder="Email ou WhatsApp" style="flex:2" />
+            <button class="batch-remove" onclick="removeBatchItem(this)">×</button>
+          </div>
+        </div>
+        <button class="add-batch-btn" onclick="addBatchItem()">+ Adicionar pessoa</button>
+      </div>
+    </div>
 
-            <div class="student-list-wrap">
-              <h4>Alunos Matriculados</h4>
-              <div id="studentList" class="student-list"></div>
-              <p id="emptyStudents" class="empty-state">Nenhum aluno cadastrado no momento</p>
-            </div>
-          </article>
-        </section>
+    <!-- BOTÃO GERAR -->
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="clearForm()">Limpar</button>
+      <button class="btn btn-primary" id="btn-generate" onclick="generatePost()">
+        <span>✦ Gerar com IA</span>
+      </button>
+    </div>
+  </div>
 
-        <section class="view" data-section="financas">
-          <article class="panel panel--full">
-            <div class="panel__header panel__header--stacked">
-              <div>
-                <span class="panel__kicker">Controle financeiro</span>
-                <h3>Finanças</h3>
-              </div>
-            </div>
+  <!-- ====== PÁGINA POSTS ====== -->
+  <div class="page" id="page-posts">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Meus Posts</div>
+        <div class="page-subtitle">Acompanhe e gerencie seus posts agendados</div>
+      </div>
+      <button class="btn btn-primary" onclick="showPage('criar')">+ Criar novo</button>
+    </div>
 
-            <div class="section-note">
-              O status do mês atual e a nota fiscal podem ser ajustados diretamente na tabela.
-            </div>
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-total">0</div>
+        <div class="stat-label">Posts criados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-scheduled">0</div>
+        <div class="stat-label">Agendados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-sent">0</div>
+        <div class="stat-label">Enviados</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-batch">0</div>
+        <div class="stat-label">Em lote</div>
+      </div>
+    </div>
 
-            <div class="finance-table finance-table--interactive">
-              <div class="finance-table__head">
-                <span>Aluno</span>
-                <span>Tipo de contrato</span>
-                <span>Status do mês atual</span>
-                <span>Nota Fiscal Emitida</span>
-              </div>
-              <div id="financeRows" class="finance-rows"></div>
-            </div>
-          </article>
-        </section>
-      </section>
-    </main>
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterPosts('all',this)">Todos</button>
+      <button class="filter-btn" onclick="filterPosts('scheduled',this)">Agendados</button>
+      <button class="filter-btn" onclick="filterPosts('sent',this)">Enviados</button>
+      <button class="filter-btn" onclick="filterPosts('batch',this)">Lotes</button>
+    </div>
 
-    <script src="script.js"></script>
-  </body>
+    <div class="posts-grid" id="posts-grid">
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="empty-icon">✦</div>
+        <div class="empty-title">Nenhum post ainda</div>
+        <div class="empty-desc">Crie seu primeiro post com IA na aba Criar</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PÁGINA CONFIG ====== -->
+  <div class="page" id="page-config">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Configurações</div>
+        <div class="page-subtitle">APIs, conta e preferências de envio</div>
+      </div>
+    </div>
+
+    <div class="config-section">
+      <div class="section-title">Minha Conta</div>
+      <div class="form-col">
+        <div class="form-row">
+          <div>
+            <label>Meu nome</label>
+            <input type="text" id="cfg-name" placeholder="Seu nome" oninput="updateUserHeader()" />
+          </div>
+          <div>
+            <label>Email (para receber posts)</label>
+            <input type="email" id="cfg-email" placeholder="seu@email.com" oninput="updateUserHeader()" />
+          </div>
+        </div>
+        <div>
+          <label>WhatsApp (com DDD, sem +)</label>
+          <input type="tel" id="cfg-whatsapp" placeholder="5562999999999" />
+        </div>
+      </div>
+    </div>
+
+    <div class="config-section">
+      <div class="section-title">API Keys</div>
+      <div class="form-col">
+        <div>
+          <label>🤖 Gemini API Key (Google AI Studio — gratuito)</label>
+          <input type="password" id="cfg-gemini" placeholder="AIza..." oninput="checkApiKey()" />
+          <div style="margin-top:6px;font-size:12px;color:var(--muted)">
+            Obtenha grátis em <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:var(--accent)">aistudio.google.com</a>
+          </div>
+        </div>
+        <div>
+          <label>📧 Resend API Key (3.000 emails/mês grátis)</label>
+          <input type="password" id="cfg-resend" placeholder="re_..." />
+          <div style="margin-top:6px;font-size:12px;color:var(--muted)">
+            Obtenha grátis em <a href="https://resend.com" target="_blank" style="color:var(--accent)">resend.com</a>
+          </div>
+        </div>
+        <div>
+          <label>📱 Z-API Token (WhatsApp)</label>
+          <input type="password" id="cfg-zapi" placeholder="Token Z-API..." />
+          <div style="margin-top:6px;font-size:12px;color:var(--muted)">
+            Instância gratuita em <a href="https://z-api.io" target="_blank" style="color:var(--accent)">z-api.io</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="config-section">
+      <div class="section-title">Envio</div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-label">Enviar por email</div>
+          <div class="settings-hint">Receber imagem do post no dia agendado</div>
+        </div>
+        <div class="toggle on" id="toggle-email" onclick="toggleSetting(this)"></div>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-label">Enviar por WhatsApp</div>
+          <div class="settings-hint">Receber no WhatsApp no horário agendado</div>
+        </div>
+        <div class="toggle on" id="toggle-whatsapp" onclick="toggleSetting(this)"></div>
+      </div>
+      <div class="settings-row">
+        <div>
+          <div class="settings-label">Lembrete 1 dia antes</div>
+          <div class="settings-hint">Receber aviso um dia antes da publicação</div>
+        </div>
+        <div class="toggle" id="toggle-reminder" onclick="toggleSetting(this)"></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-secondary" onclick="testConnection()">Testar conexão</button>
+      <button class="btn btn-primary" onclick="saveConfig()">💾 Salvar configurações</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- MODAL DETALHES DO POST -->
+<div class="modal-overlay" id="post-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Detalhes do Post</div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <img id="modal-img" src="" style="width:100%;border-radius:var(--radius-sm);margin-bottom:20px;display:none" />
+    <div style="display:flex;flex-direction:column;gap:14px" id="modal-details"></div>
+    <div class="btn-row" style="margin-top:20px">
+      <button class="btn btn-danger" onclick="deletePost()">🗑 Excluir</button>
+      <button class="btn btn-secondary" onclick="closeModal()">Fechar</button>
+      <button class="btn btn-primary" onclick="downloadPost()">⬇ Baixar imagem</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">✓</span>
+  <span id="toast-msg"></span>
+</div>
+
+<!-- Hidden canvas for image composition -->
+<canvas id="gemini-canvas"></canvas>
+
+<script>
+// ===========================
+// STATE
+// ===========================
+let posts = JSON.parse(localStorage.getItem('postai_posts') || '[]');
+let config = JSON.parse(localStorage.getItem('postai_config') || '{}');
+let currentMode = 'single';
+let currentFilter = 'all';
+let selectedPostIdx = null;
+
+// ===========================
+// INIT
+// ===========================
+window.onload = () => {
+  loadConfig();
+  updateStats();
+  renderPosts();
+  // Set today as default date
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('single-date').value = today;
+};
+
+// ===========================
+// NAVIGATION
+// ===========================
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const navMap = { criar: 0, posts: 1, config: 2 };
+  document.querySelectorAll('.nav-btn')[navMap[page]]?.classList.add('active');
+  if (page === 'posts') renderPosts();
+}
+
+// ===========================
+// MODE
+// ===========================
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById('mode-single').classList.toggle('active', mode === 'single');
+  document.getElementById('mode-batch').classList.toggle('active', mode === 'batch');
+  document.getElementById('form-single').style.display = mode === 'single' ? '' : 'none';
+  document.getElementById('form-batch').style.display = mode === 'batch' ? '' : 'none';
+}
+
+// ===========================
+// THEME CHIPS
+// ===========================
+function setThemeChip(el, theme) {
+  document.querySelectorAll('#theme-chips .chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('single-theme').value = theme;
+  if (!document.getElementById('single-title').value) {
+    document.getElementById('single-title').value = 'Feliz ' + theme + '!';
+  }
+}
+
+// ===========================
+// PHOTO UPLOAD
+// ===========================
+function previewPhoto(input, previewId, areaId) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const preview = document.getElementById(previewId);
+    const area = document.getElementById(areaId);
+    const placeholderId = 'upload-placeholder-' + (areaId === 'upload-area-single' ? 'single' : 'batch');
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    document.getElementById(placeholderId).style.display = 'none';
+    area.style.padding = '0';
+    area.style.border = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+// ===========================
+// BATCH LIST
+// ===========================
+let batchCount = 1;
+function addBatchItem() {
+  batchCount++;
+  const list = document.getElementById('batch-list');
+  const item = document.createElement('div');
+  item.className = 'batch-item';
+  item.innerHTML = `
+    <div class="batch-num">${batchCount}</div>
+    <input type="text" placeholder="Nome" style="flex:1.5" />
+    <input type="date" style="flex:1" />
+    <input type="text" placeholder="Email ou WhatsApp" style="flex:2" />
+    <button class="batch-remove" onclick="removeBatchItem(this)">×</button>
+  `;
+  list.appendChild(item);
+}
+
+function removeBatchItem(btn) {
+  const items = document.querySelectorAll('#batch-list .batch-item');
+  if (items.length <= 1) return;
+  btn.closest('.batch-item').remove();
+  document.querySelectorAll('#batch-list .batch-item').forEach((item, i) => {
+    item.querySelector('.batch-num').textContent = i + 1;
+  });
+  batchCount = document.querySelectorAll('#batch-list .batch-item').length;
+}
+
+// ===========================
+// GENERATE POST
+// ===========================
+async function generatePost() {
+  const apiKey = document.getElementById('cfg-gemini').value || config.geminiKey;
+  if (!apiKey) {
+    showToast('⚠️', 'Configure sua Gemini API Key primeiro', 'warning');
+    showPage('config');
+    return;
+  }
+
+  const btn = document.getElementById('btn-generate');
+  btn.innerHTML = '<div class="spinner"></div> Gerando...';
+  btn.disabled = true;
+
+  try {
+    if (currentMode === 'single') {
+      await generateSinglePost(apiKey);
+    } else {
+      await generateBatchPosts(apiKey);
+    }
+  } catch (err) {
+    console.error(err);
+    showToast('❌', 'Erro ao gerar: ' + err.message);
+  } finally {
+    btn.innerHTML = '<span>✦ Gerar com IA</span>';
+    btn.disabled = false;
+  }
+}
+
+async function generateSinglePost(apiKey) {
+  const title = document.getElementById('single-title').value || 'Post';
+  const theme = document.getElementById('single-theme').value || 'geral';
+  const text = document.getElementById('single-text').value || '';
+  const date = document.getElementById('single-date').value;
+  const time = document.getElementById('single-time').value;
+  const style = document.getElementById('single-style').value;
+  const photoSrc = document.getElementById('preview-single').src || null;
+
+  const prompt = buildImagePrompt(title, theme, text, style);
+  const imageData = await callGeminiImagen(apiKey, prompt);
+
+  const post = {
+    id: Date.now(),
+    mode: 'single',
+    title,
+    theme,
+    text,
+    date,
+    time,
+    style,
+    imageData,
+    photo: photoSrc && photoSrc.startsWith('data:') ? photoSrc : null,
+    status: 'scheduled',
+    createdAt: new Date().toISOString(),
+    contact: config.email || ''
+  };
+
+  posts.unshift(post);
+  savePosts();
+  updateStats();
+  showToast('✦', 'Post criado e agendado para ' + formatDate(date));
+  clearForm();
+  showPage('posts');
+}
+
+async function generateBatchPosts(apiKey) {
+  const theme = document.getElementById('batch-theme').value || 'Aniversário';
+  const textBase = document.getElementById('batch-text').value || 'Parabéns, {nome}!';
+  const style = document.getElementById('batch-style').value;
+  const items = document.querySelectorAll('#batch-list .batch-item');
+
+  let generated = 0;
+  for (const item of items) {
+    const inputs = item.querySelectorAll('input');
+    const nome = inputs[0].value;
+    const date = inputs[1].value;
+    const contact = inputs[2].value;
+    if (!nome || !date) continue;
+
+    const text = textBase.replace('{nome}', nome);
+    const prompt = buildImagePrompt(theme, theme, text, style);
+    const imageData = await callGeminiImagen(apiKey, prompt);
+
+    posts.unshift({
+      id: Date.now() + generated,
+      mode: 'batch',
+      title: theme + ' — ' + nome,
+      theme,
+      text,
+      date,
+      time: '09:00',
+      style,
+      imageData,
+      status: 'scheduled',
+      contact,
+      createdAt: new Date().toISOString()
+    });
+    generated++;
+    await new Promise(r => setTimeout(r, 500)); // rate limit
+  }
+
+  savePosts();
+  updateStats();
+  showToast('✦', generated + ' posts gerados e agendados!');
+  showPage('posts');
+}
+
+// ===========================
+// GEMINI API
+// ===========================
+function buildImagePrompt(title, theme, text, style) {
+  const styleMap = {
+    vibrant: 'vibrant colors, bold typography, high contrast, Instagram-worthy',
+    minimal: 'minimalist, clean white space, elegant typography, simple composition',
+    elegant: 'luxury aesthetic, gold accents, sophisticated, editorial quality',
+    fun: 'playful, colorful, youthful, energetic, fun typography',
+    natural: 'organic textures, nature-inspired, warm tones, authentic feel'
+  };
+  return `Create a stunning Instagram post image for "${title}". Theme: ${theme}. Style: ${styleMap[style] || 'vibrant'}. Text to include: "${text}". Make it visually striking, 1:1 square format, suitable for Instagram. High quality, professional design, no watermarks.`;
+}
+
+async function callGeminiImagen(apiKey, prompt) {
+  // Use Gemini 2.0 Flash for image generation (free tier)
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-preview-image-generation:generateContent?key=${apiKey}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+      })
+    }
+  );
+
+  if (!response.ok) {
+    const err = await response.json();
+    throw new Error(err.error?.message || 'Erro na API Gemini');
+  }
+
+  const data = await response.json();
+
+  // Extract image from response
+  const parts = data.candidates?.[0]?.content?.parts || [];
+  for (const part of parts) {
+    if (part.inlineData?.mimeType?.startsWith('image/')) {
+      return 'data:' + part.inlineData.mimeType + ';base64,' + part.inlineData.data;
+    }
+  }
+
+  // Fallback: generate a placeholder canvas image
+  return generatePlaceholderImage(prompt);
+}
+
+function generatePlaceholderImage(prompt) {
+  const canvas = document.getElementById('gemini-canvas');
+  canvas.width = 600;
+  canvas.height = 600;
+  const ctx = canvas.getContext('2d');
+
+  // Gradient background
+  const colors = [
+    ['#1a0533', '#4a0e5c'],
+    ['#0d2137', '#1a4a6e'],
+    ['#1a2d0d', '#2d5c1a'],
+    ['#2d1a0d', '#5c3a1a'],
+    ['#0d1a2d', '#1a2d4a'],
+  ];
+  const palette = colors[Math.floor(Math.random() * colors.length)];
+  const grad = ctx.createLinearGradient(0, 0, 600, 600);
+  grad.addColorStop(0, palette[0]);
+  grad.addColorStop(1, palette[1]);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 600, 600);
+
+  // Decorative circles
+  ctx.globalAlpha = 0.15;
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(480, 120, 140, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(100, 480, 100, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // AI badge
+  ctx.fillStyle = 'rgba(232,184,109,0.9)';
+  ctx.beginPath();
+  roundRect(ctx, 220, 240, 160, 40, 20);
+  ctx.fill();
+  ctx.fillStyle = '#1a1200';
+  ctx.font = 'bold 16px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('✦ Gerado por IA', 300, 266);
+
+  // "Configure API Key" message
+  ctx.fillStyle = 'rgba(255,255,255,0.8)';
+  ctx.font = '14px sans-serif';
+  ctx.fillText('Configure Gemini API Key', 300, 320);
+  ctx.fillText('para imagens reais', 300, 342);
+
+  return canvas.toDataURL('image/jpeg', 0.9);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+// ===========================
+// POSTS RENDERING
+// ===========================
+function renderPosts() {
+  const grid = document.getElementById('posts-grid');
+  let filtered = posts;
+
+  if (currentFilter !== 'all') {
+    if (currentFilter === 'batch') {
+      filtered = posts.filter(p => p.mode === 'batch');
+    } else {
+      filtered = posts.filter(p => p.status === currentFilter);
+    }
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column:1/-1">
+        <div class="empty-icon">✦</div>
+        <div class="empty-title">Nenhum post aqui</div>
+        <div class="empty-desc">Crie seu primeiro post com IA na aba Criar</div>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((post, i) => {
+    const statusMap = {
+      scheduled: ['badge-scheduled', 'Agendado'],
+      sent: ['badge-sent', 'Enviado'],
+      pending: ['badge-pending', 'Pendente']
+    };
+    const [badgeClass, badgeText] = statusMap[post.status] || ['badge-pending', 'Pendente'];
+    const realIdx = posts.indexOf(post);
+    return `
+      <div class="post-card" onclick="openPostModal(${realIdx})">
+        ${post.imageData
+          ? `<img class="post-card-img" src="${post.imageData}" />`
+          : `<div class="post-card-img skeleton" style="height:200px"></div>`}
+        <div class="post-card-body">
+          <div class="post-card-title">${post.title}</div>
+          <div class="post-card-date">📅 ${formatDate(post.date)} às ${post.time || '09:00'}</div>
+          <div class="post-card-footer">
+            <span class="badge ${badgeClass}">${badgeText}</span>
+            ${post.mode === 'batch' ? '<span class="badge badge-batch">Lote</span>' : ''}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function filterPosts(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPosts();
+}
+
+// ===========================
+// POST MODAL
+// ===========================
+function openPostModal(idx) {
+  selectedPostIdx = idx;
+  const post = posts[idx];
+  document.getElementById('modal-title').textContent = post.title;
+
+  const img = document.getElementById('modal-img');
+  if (post.imageData) {
+    img.src = post.imageData;
+    img.style.display = 'block';
+  } else {
+    img.style.display = 'none';
+  }
+
+  const statusMap = {
+    scheduled: '🔵 Agendado',
+    sent: '✅ Enviado',
+    pending: '🟡 Pendente'
+  };
+
+  document.getElementById('modal-details').innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:14px">
+      <span style="color:var(--muted)">Tema</span><span>${post.theme || '—'}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:14px">
+      <span style="color:var(--muted)">Data</span><span>📅 ${formatDate(post.date)} às ${post.time || '09:00'}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:14px">
+      <span style="color:var(--muted)">Status</span><span>${statusMap[post.status] || '—'}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:14px">
+      <span style="color:var(--muted)">Contato</span><span>${post.contact || config.email || '—'}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:14px">
+      <span style="color:var(--muted)">Modo</span><span>${post.mode === 'batch' ? 'Lote' : 'Post único'}</span>
+    </div>
+    ${post.text ? `<div style="background:var(--surface2);border-radius:var(--radius-sm);padding:12px;font-size:13px;color:var(--muted)">"${post.text}"</div>` : ''}
+  `;
+
+  document.getElementById('post-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('post-modal').classList.remove('open');
+  selectedPostIdx = null;
+}
+
+function deletePost() {
+  if (selectedPostIdx === null) return;
+  posts.splice(selectedPostIdx, 1);
+  savePosts();
+  updateStats();
+  renderPosts();
+  closeModal();
+  showToast('🗑', 'Post excluído');
+}
+
+function downloadPost() {
+  if (selectedPostIdx === null) return;
+  const post = posts[selectedPostIdx];
+  if (!post.imageData) return;
+  const a = document.createElement('a');
+  a.href = post.imageData;
+  a.download = post.title.replace(/[^a-z0-9]/gi, '_') + '.jpg';
+  a.click();
+  showToast('⬇', 'Imagem baixada!');
+}
+
+// ===========================
+// STATS
+// ===========================
+function updateStats() {
+  document.getElementById('stat-total').textContent = posts.length;
+  document.getElementById('stat-scheduled').textContent = posts.filter(p => p.status === 'scheduled').length;
+  document.getElementById('stat-sent').textContent = posts.filter(p => p.status === 'sent').length;
+  document.getElementById('stat-batch').textContent = posts.filter(p => p.mode === 'batch').length;
+}
+
+// ===========================
+// CONFIG
+// ===========================
+function loadConfig() {
+  if (config.geminiKey) {
+    document.getElementById('cfg-gemini').value = config.geminiKey;
+    document.getElementById('api-key-banner').style.display = 'none';
+  }
+  if (config.resendKey) document.getElementById('cfg-resend').value = config.resendKey;
+  if (config.zapiToken) document.getElementById('cfg-zapi').value = config.zapiToken;
+  if (config.name) {
+    document.getElementById('cfg-name').value = config.name;
+    document.getElementById('header-name').textContent = config.name;
+  }
+  if (config.email) {
+    document.getElementById('cfg-email').value = config.email;
+    document.getElementById('header-contact').textContent = config.email;
+  }
+  if (config.whatsapp) document.getElementById('cfg-whatsapp').value = config.whatsapp;
+}
+
+function saveConfig() {
+  config = {
+    geminiKey: document.getElementById('cfg-gemini').value,
+    resendKey: document.getElementById('cfg-resend').value,
+    zapiToken: document.getElementById('cfg-zapi').value,
+    name: document.getElementById('cfg-name').value,
+    email: document.getElementById('cfg-email').value,
+    whatsapp: document.getElementById('cfg-whatsapp').value,
+    sendEmail: document.getElementById('toggle-email').classList.contains('on'),
+    sendWhatsapp: document.getElementById('toggle-whatsapp').classList.contains('on'),
+    reminder: document.getElementById('toggle-reminder').classList.contains('on'),
+  };
+  localStorage.setItem('postai_config', JSON.stringify(config));
+  updateUserHeader();
+  checkApiKey();
+  showToast('✓', 'Configurações salvas!', 'success');
+}
+
+function updateUserHeader() {
+  const name = document.getElementById('cfg-name').value;
+  const email = document.getElementById('cfg-email').value;
+  if (name) document.getElementById('header-name').textContent = name;
+  if (email) document.getElementById('header-contact').textContent = email;
+}
+
+function checkApiKey() {
+  const key = document.getElementById('cfg-gemini').value;
+  document.getElementById('api-key-banner').style.display = key ? 'none' : '';
+}
+
+function toggleSetting(el) {
+  el.classList.toggle('on');
+}
+
+function testConnection() {
+  const key = document.getElementById('cfg-gemini').value;
+  if (!key) {
+    showToast('⚠️', 'Adicione a Gemini API Key primeiro');
+    return;
+  }
+  showToast('🔄', 'Testando conexão...', 'info');
+  fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${key}`)
+    .then(r => r.json())
+    .then(d => {
+      if (d.models) showToast('✓', 'Gemini API conectada com sucesso!', 'success');
+      else showToast('❌', 'Chave inválida: ' + (d.error?.message || 'erro'));
+    })
+    .catch(() => showToast('❌', 'Falha de conexão'));
+}
+
+// ===========================
+// UTILS
+// ===========================
+function clearForm() {
+  document.getElementById('single-title').value = '';
+  document.getElementById('single-theme').value = '';
+  document.getElementById('single-text').value = '';
+  document.getElementById('preview-single').style.display = 'none';
+  document.getElementById('upload-placeholder-single').style.display = '';
+  document.getElementById('upload-area-single').style.padding = '';
+  document.getElementById('upload-area-single').style.border = '';
+  document.querySelectorAll('#theme-chips .chip').forEach(c => c.classList.remove('active'));
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('single-date').value = today;
+}
+
+function savePosts() {
+  // Save only last 100 posts, trimming image data for storage
+  const toSave = posts.slice(0, 100).map(p => ({
+    ...p,
+    imageData: p.imageData ? p.imageData.substring(0, 200000) : null // cap at ~200kb
+  }));
+  try {
+    localStorage.setItem('postai_posts', JSON.stringify(toSave));
+  } catch(e) {
+    // localStorage full — save without images
+    localStorage.setItem('postai_posts', JSON.stringify(toSave.map(p => ({...p, imageData: null}))));
+  }
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '—';
+  const [y, m, d] = dateStr.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+function showToast(icon, msg, type) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  if (type === 'success') t.style.borderColor = 'rgba(109,207,168,0.4)';
+  else if (type === 'warning') t.style.borderColor = 'rgba(232,184,109,0.4)';
+  else t.style.borderColor = 'var(--border2)';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// Close modal on overlay click
+document.getElementById('post-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
 </html>
